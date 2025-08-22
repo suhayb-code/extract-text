@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>استخراج النص من الصور</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src='https://unpkg.com/tesseract.js@v2.1.0/dist/tesseract.min.js'></script>
+</head>
+<body>
+    <div class="container">
+        <div class="app-container">
+            <h1><i class="fas fa-file-image"></i> استخراج النص من الصور</h1>
+            
+            <div class="upload-container" id="dropZone">
+                <i class="fas fa-cloud-upload-alt"></i>
+                <p>اسحب الصورة هنا أو انقر للاختيار</p>
+                <input type="file" id="fileInput" accept="image/*" hidden>
+            </div>
+
+            <div class="preview-container" id="previewContainer" style="display: none;">
+                <h3>الصورة المحددة</h3>
+                <img id="imagePreview" src="" alt="معاينة الصورة">
+                <button id="extractButton" class="action-button">
+                    <i class="fas fa-magic"></i> استخراج النص
+                </button>
+            </div>
+
+            <div class="result-container" id="resultContainer" style="display: none;">
+                <h3>النص المستخرج</h3>
+                <div class="language-selector">
+                    <label for="langSelect">لغة النص:</label>
+                    <select id="langSelect">
+                        <option value="ara">العربية</option>
+                        <option value="eng">الإنجليزية</option>
+                        <option value="ara+eng">العربية + الإنجليزية</option>
+                    </select>
+                </div>
+                <div class="progress-bar" id="progressBar">
+                    <div class="progress"></div>
+                    <span class="progress-text">جارِ المعالجة...</span>
+                </div>
+                <div class="text-result" id="textResult"></div>
+                <button id="copyButton" class="action-button">
+                    <i class="fas fa-copy"></i> نسخ النص
+                </button>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
